@@ -1,0 +1,11 @@
+# Python dependencies for inference and file-based frame extraction.
+# Install PyTorch for your CUDA platform separately if the default wheel is unsuitable.
+numpy>=2.0,<3
+Pillow>=11,<13
+opencv-python>=4.10,<6
+requests>=2.31,<3
+safetensors>=0.5,<1
+torch>=2.6,<3
+transformers==5.13.0
+ultralytics>=8.4,<9
+pyserial>=3.5,<4
