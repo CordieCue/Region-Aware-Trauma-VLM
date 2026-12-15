@@ -14,14 +14,14 @@ The repository includes:
 - **Rover-side frame extraction:** chooses and serves the person crops.
 - **Training:** the scripts that produced both models.
 - **Results:** measured results on held-out casualties.
-- **Worked examples:** five frames shown at every stage.
+- **Worked examples:** frames from our own field testing, shown at every stage.
 
 > [!IMPORTANT]
 > This is research software built for a simulated casualty-triage challenge with mannequins and actors wearing injury makeup (moulage). It is **not** a medical device and must not be used for real clinical decisions.
 
-![The input frame, the Sapiens2 body regions and the Qwen3.5 injury labels for a mannequin with an above-knee amputation and an ankle wound](examples/01_amputation_leg_plus_ankle_wound/overview.jpg)
+![The input frame, the Sapiens2 body regions and the Qwen3.5 injury labels for a teammate lying on grass with an open wound on the right leg](examples/testing/06_lying_open_leg_wound/overview.jpg)
 
-*Above: the input frame, the Sapiens2 body regions, and the Qwen3.5 label for each region. The pipeline finds the right-leg amputation, and the cut at the left ankle that is easy to miss beside it. More in [`examples/`](examples/).*
+*Above: one of our own field tests. The input frame, the Sapiens2 body regions, and the Qwen3.5 label for each region: the open wound on the raised right leg is found, and every other visible region stays None. More in [`examples/`](examples/).*
 
 ## Contents
 
@@ -94,11 +94,31 @@ Averaging probabilities keeps the uncertain views from deciding the verdict on t
 
 ## Examples
 
-Five frames where both stages are correct, out of 845 re-run frames. Each folder in [`examples/`](examples/) has the raw frame, the Sapiens2 output, the Qwen3.5 output, a side-by-side overview and the prediction JSON. Faces are blurred.
+Every frame below comes from our own testing: team members wearing injury makeup, recorded by the rover's camera in a tent, indoors, in a garden at night and on a playing field. Each example folder has the raw frame (`input.jpg`), the Sapiens2 output (`sapiens.jpg`), the Qwen3.5 output (`qwen.jpg`), a side-by-side overview and the prediction JSON. Faces are blurred.
+
+### Field-testing gallery
 
 | | Example | Pipeline output |
 | --- | --- | --- |
-| 01 | [Amputation and ankle wound](examples/01_amputation_leg_plus_ankle_wound/) | Leg-Right **Amputation**, Leg-Left **Open** |
+| T1 | [Sitting on the floor, tent](examples/testing/01_tent_sitting_on_floor/) | No injury; every visible region None |
+| T2 | [Side view on a chair, tent](examples/testing/02_tent_side_view_on_chair/) | No injury; hidden arm and leg marked not assessable |
+| T3 | [Standing, arms crossed, at night](examples/testing/03_standing_outdoors_at_night/) | No injury; regions found in low light |
+| T4 | [Sitting cross-legged, eyes closed](examples/testing/04_sitting_indoors_eyes_closed/) | No injury |
+| T5 | [Lying down, arm wound](examples/testing/05_lying_open_arm_wound/) | Arm-Right **Open** |
+| T6 | [Lying down, leg raised](examples/testing/06_lying_open_leg_wound/) | Leg-Right **Open** |
+
+![Tent test: input, Sapiens2 regions and Qwen3.5 labels for a team member sitting on the floor](examples/testing/01_tent_sitting_on_floor/overview.jpg)
+
+![Night test: input, Sapiens2 regions and Qwen3.5 labels for a team member standing in a garden](examples/testing/03_standing_outdoors_at_night/overview.jpg)
+
+![Field test: input, Sapiens2 regions and Qwen3.5 labels for a team member lying with an arm wound](examples/testing/05_lying_open_arm_wound/overview.jpg)
+
+### Injury examples
+
+Frames where both stages are correct, out of 845 re-run frames.
+
+| | Example | Pipeline output |
+| --- | --- | --- |
 | 02 | [Three open wounds, at night](examples/02_three_open_wounds_sitting/) | Arm-Right, Arm-Left and Leg-Left **Open** |
 | 03 | [Shin bruise, sitting](examples/03_closed_shin_injury_sitting/) | Leg-Right **Closed** |
 | 04 | [Same casualty, arm raised](examples/04_closed_shin_injury_arm_raised/) | Leg-Right **Closed**, limbs separated correctly |
@@ -106,7 +126,7 @@ Five frames where both stages are correct, out of 845 re-run frames. Each folder
 
 ![Shin bruise example: input, Sapiens2 regions and Qwen3.5 labels](examples/03_closed_shin_injury_sitting/overview.jpg)
 
-These five are the best case, not typical output. Five of 199 candidate frames passed both stages; [Known failure modes](#known-failure-modes) covers the rest.
+The injury examples are the best case, not typical output: only a handful of 199 candidate frames passed both stages; [Known failure modes](#known-failure-modes) covers the rest.
 
 ## Results
 
@@ -219,7 +239,7 @@ Region-Aware-Trauma-VLM/
 ├── training/                 # Qwen3.5 SFT + GRPO and Sapiens2 training
 │   ├── train_control.sh      # recipe behind the shipped weights
 │   └── README.md
-├── examples/                 # five worked examples (input, Sapiens2, Qwen3.5)
+├── examples/                 # worked examples and testing/ gallery (input, Sapiens2, Qwen3.5)
 ├── tests/                    # model-free smoke tests
 ├── MODELS.md                 # upstream model links
 └── requirements.txt
@@ -336,7 +356,7 @@ These are model-free smoke tests. They check that the entry points start and tha
 
 Private machine paths and addresses have been replaced with portable paths and command-line options.
 
-**Privacy.** The only images included are the five worked examples. Their faces are blurred, and they show mannequins or actors wearing injury makeup. Recordings, training data, galleries and model weights are not included.
+**Privacy.** The only images included are the worked examples in `examples/`. Their faces are blurred, and they show mannequins or team members wearing injury makeup. Recordings, training data, galleries and model weights are not included.
 
 **Licence.** No licence file was present in the upstream source, so no licence is granted here. Public availability does not by itself grant reuse rights: ask the rights holders before redistributing the code or using it elsewhere.
 

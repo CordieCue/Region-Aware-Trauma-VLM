@@ -1,0 +1,86 @@
+{
+ "frame": "g3-92",
+ "run": "mark_2_g3-92",
+ "regions": {
+  "Head": {
+   "injury": "None",
+   "bbox": [
+    0.4970703125,
+    0.3524305555555556,
+    0.587890625,
+    0.5451388888888888
+   ],
+   "visibility": "visible"
+  },
+  "Torso-Front": {
+   "injury": "None",
+   "bbox": [
+    0.4892578125,
+    0.5121527777777778,
+    0.595703125,
+    0.7517361111111112
+   ],
+   "visibility": "visible"
+  },
+  "Torso-Back": {
+   "injury": "not_assessable",
+   "bbox": null,
+   "visibility": "occluded"
+  },
+  "Arm-Right": {
+   "injury": "None",
+   "bbox": [
+    0.3759765625,
+    0.5451388888888888,
+    0.53125,
+    0.8697916666666666
+   ],
+   "visibility": "visible"
+  },
+  "Arm-Left": {
+   "injury": "None",
+   "bbox": [
+    0.5244140625,
+    0.5416666666666666,
+    0.666015625,
+    0.8246527777777778
+   ],
+   "visibility": "visible"
+  },
+  "Leg-Right": {
+   "injury": "None",
+   "bbox": [
+    0.373046875,
+    0.8350694444444444,
+    0.439453125,
+    0.9704861111111112
+   ],
+   "visibility": "visible"
+  },
+  "Leg-Left": {
+   "injury": "not_assessable",
+   "bbox": null,
+   "visibility": "occluded"
+  }
+ },
+ "sapiens_regions": [
+  "Arm-Left",
+  "Arm-Right",
+  "Head",
+  "Leg-Right",
+  "Torso-Front"
+ ],
+ "torso": {
+  "view_pct": 23,
+  "facing": "front",
+  "front_share": 1.0,
+  "angle_deg": 91.5,
+  "side": "head-up",
+  "axis_len": 0.094,
+  "lr_facing": "front",
+  "center": [
+   0.5408,
+   0.636
+  ]
+ }
+}
