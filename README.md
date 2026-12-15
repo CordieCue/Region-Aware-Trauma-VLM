@@ -53,6 +53,9 @@ Region-Aware-Trauma-VLM/
 │   ├── frame_extractor.py
 │   ├── rover_trigger.py
 │   └── README.md             # upstream deployment notes
+├── training/                 # Qwen3.5 SFT + GRPO and Sapiens2 segmenter training
+│   ├── train_control.sh      # recipe behind the shipped weights
+│   └── README.md             # recipe, files and limits
 ├── tests/                    # model-free smoke tests
 ├── MODELS.md                 # upstream model links
 └── requirements.txt          # base Python dependencies

@@ -11,3 +11,4 @@ frame_extraction_final/sessions/
 *.ckpt
 *.pt
 *.pth
+runs/
